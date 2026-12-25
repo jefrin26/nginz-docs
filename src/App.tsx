@@ -1,29 +1,24 @@
+import DocsLayout from "./views/layout/DocsLayout";
+import DocsContent from "./views/documentation/DocsContent";
 
-import { useState } from "react";
-
-import DocsLayout from "./components/layout/DocsLayout";
-import DocsContent from "./components/documentation/DocsContent";
-
-import { useTheme } from "./hooks/useTheme";
+import { useNavigationViewModel } from "./viewmodels/useNavigationViewModel";
+import { useThemeViewModel } from "./viewmodels/useThemeViewModel";
 
 function App() {
-  const [activePage, setActivePage] = useState("introduction");
+  const {
+    activePage,
+    navigateTo,
+  } = useNavigationViewModel();
 
-  const { theme, toggleTheme } = useTheme();
-
-  const handleNavigation = (id: string) => {
-    setActivePage(id);
-
-    document.getElementById(id)?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-  };
+  const {
+    theme,
+    toggleTheme,
+  } = useThemeViewModel();
 
   return (
     <DocsLayout
       activePage={activePage}
-      onNavigate={handleNavigation}
+      onNavigate={navigateTo}
       theme={theme}
       onToggleTheme={toggleTheme}
     >

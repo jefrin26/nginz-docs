@@ -1,6 +1,5 @@
 
-import { useClipboard } from "../../hooks/useClipboard";
-
+import { useClipboardViewModel } from "../../viewmodels/useClipboardViewModel";
 interface CodeExampleProps {
   title: string;
   language: string;
@@ -12,8 +11,7 @@ function CodeExample({
   language,
   code,
 }: CodeExampleProps) {
-  const { copied, copy } = useClipboard();
-
+  const { copied, copy } = useClipboardViewModel();
   return (
     <div className="code-panel">
       <div className="code-header">

@@ -90,65 +90,29 @@ function DocsContent() {
           the Nginx and control services.
         </p>
 
-        <CodeExample
-          title="compose.yml"
-          language="yaml"
-          code={`name: nginz
+       <CodeExample
+  title="nginx configuration"
+  language="nginx"
+  code={`server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
 
-networks:
-  nginz-net:
-    name: nginz-net
+    server_name <wild_card_url>;
 
-volumes:
-  nginz-config:
-    name: nginz-config
+    location / {
+        proxy_pass http://127.0.0.1:8080;
 
-services:
-  nginx:
-    image: ghcr.io/jefrin26/nginz-nginx:latest
-    container_name: nginz-nginx
-    restart: unless-stopped
-    networks:
-      - nginz-net
-    userns_mode: "keep-id:uid=10001,gid=10001"
-    ports:
-      - "127.0.0.1:8080:8080"
-    volumes:
-      - nginz-config:/config
-    labels:
-      nginz.self: "true"
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
 
-  control:
-    image: ghcr.io/jefrin26/nginz-control:latest
-    container_name: nginz-control
-    restart: unless-stopped
-    networks:
-      - nginz-net
-    userns_mode: "keep-id:uid=10001,gid=10001"
-    depends_on:
-      nginx:
-        condition: service_started
-    env_file:
-      - .env
-    environment:
-      NGINZ_SOURCE: podman
-      NGINZ_LISTEN: 0.0.0.0:8090
-      NGINZ_STATS_URL: http://nginz-nginx:8081/stub_status
-      NGINZ_PODMAN_SOCK: /run/podman/podman.sock
-    ports:
-      - "\${NGINZ_CONSOLE_BIND:-127.0.0.1}:\${NGINZ_CONSOLE_PORT:-8090}:8090"
-    volumes:
-      - nginz-config:/config
-      - "\${NGINZ_PODMAN_SOCK:-/run/user/1000/podman/podman.sock}:/run/podman/podman.sock"
-    labels:
-      nginz.self: "true"
-    healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8090/api/health"]
-      interval: 10s
-      timeout: 3s
-      retries: 3
-      start_period: 10s`}
-        />
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
+}`}
+/>
 
         <Callout title="Note">
           <p>

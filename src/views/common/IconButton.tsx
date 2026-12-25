@@ -1,8 +1,9 @@
+import type { ReactNode } from "react";
 
 interface IconButtonProps {
   label: string;
   onClick: () => void;
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
 function IconButton({

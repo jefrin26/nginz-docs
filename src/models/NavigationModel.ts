@@ -3,7 +3,7 @@ export interface NavigationItem {
   label: string;
 }
 
-export const navigation: NavigationItem[] = [
+export const navigationItems: NavigationItem[] = [
   { id: "introduction", label: "Introduction" },
   { id: "prerequisites", label: "Prerequisites" },
   { id: "nginx", label: "Nginx Configuration" },

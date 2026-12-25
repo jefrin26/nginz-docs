@@ -1,0 +1,181 @@
+
+.icon-button {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  border-radius: 9px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.icon-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.github-link {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.github-link:hover {
+  color: var(--accent);
+}
+
+.eyebrow {
+  display: block;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  margin-bottom: 14px;
+}
+
+.docs-section {
+  margin-top: 58px;
+  scroll-margin-top: 100px;
+}
+
+.docs-section:first-child {
+  margin-top: 0;
+}
+
+.docs-section h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+  margin: 0 0 18px;
+}
+
+.docs-section h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 24px;
+  margin: 0 0 14px;
+  letter-spacing: -0.5px;
+}
+
+.docs-section p,
+.docs-section li {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.docs-lead {
+  font-size: 16px !important;
+  max-width: 720px;
+}
+
+.docs-list {
+  padding-left: 22px;
+}
+
+.docs-list li {
+  margin: 7px 0;
+}
+
+.docs-section code:not(pre code) {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+
+.docs-callout {
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px 18px;
+  margin: 22px 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.docs-callout strong {
+  color: var(--accent);
+}
+
+.docs-callout p {
+  margin-bottom: 0;
+}
+
+.code-panel {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 18px 0 24px;
+}
+
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 15px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.code-header > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.code-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.code-language {
+  color: var(--subtle);
+}
+
+.copy-button {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+  border-radius: 6px;
+  padding: 5px 9px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.copy-button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.code-content {
+  padding: 20px;
+  margin: 0;
+  overflow-x: auto;
+  color: var(--text-secondary);
+  font: 12px/1.8 ui-monospace, SFMono-Regular, Menlo, monospace;
+  tab-size: 2;
+}
+
+.success-text {
+  color: var(--accent) !important;
+}
+
+.docs-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 65px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}

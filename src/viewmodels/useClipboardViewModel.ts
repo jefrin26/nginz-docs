@@ -1,7 +1,6 @@
-
 import { useState } from "react";
 
-export function useClipboard() {
+export function useClipboardViewModel() {
   const [copied, setCopied] = useState(false);
 
   const copy = async (text: string) => {

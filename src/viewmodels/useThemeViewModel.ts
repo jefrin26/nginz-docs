@@ -2,7 +2,7 @@ import { useState } from "react";
 
 export type Theme = "dark" | "light";
 
-export function useTheme() {
+export function useThemeViewModel() {
   const [theme, setTheme] = useState<Theme>("dark");
 
   const toggleTheme = () => {

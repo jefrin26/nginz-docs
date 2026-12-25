@@ -1,6 +1,5 @@
 
-import { navigation } from "../../data/navigation";
-
+import { navigationItems } from "../../models/NavigationModel";
 interface SidebarProps {
   activePage: string;
   onNavigate: (id: string) => void;
@@ -21,7 +20,7 @@ function Sidebar({ activePage, onNavigate }: SidebarProps) {
       <nav className="docs-nav">
         <span className="nav-caption">GETTING STARTED</span>
 
-        {navigation.map((item) => (
+        {navigationItems.map((item) => (
           <button
             key={item.id}
             className={`nav-item ${
